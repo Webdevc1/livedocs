@@ -1,0 +1,13 @@
+{
+  "name": "livedocs",
+  "version": "0.1.0",
+  "description": "Real-time collaborative editor with a CRDT, WebSocket server and history, all from scratch",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/*.test.js",
+    "bench": "node bench/trace.js && node bench/load.js"
+  }
+}

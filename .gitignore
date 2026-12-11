@@ -1,0 +1,5 @@
+node_modules/
+data/
+bench/data/
+*.log
+check_output.txt

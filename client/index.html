@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiveDocs</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='3' width='22' height='26' rx='3' fill='%234f46e5'/><path d='M10 11h12M10 16h12M10 21h8' stroke='white' stroke-width='2.4' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/client/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="var(--accent)"/><path d="M10 11h12M10 16h12M10 21h8" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>LiveDocs</span>
+    </div>
+    <div class="docname" title="Document id (it's in the address too)"><span id="docId"></span></div>
+    <div class="spacer"></div>
+    <div id="peers" class="peers" aria-label="People editing"></div>
+    <span id="status" class="status connecting">Connecting</span>
+    <button id="offlineBtn" class="btn" title="Simulate losing your connection">Go offline</button>
+    <button id="authorsBtn" class="btn" aria-pressed="false" title="Colour the text by who wrote it">Authors</button>
+    <button id="historyBtn" class="btn" aria-pressed="false">History</button>
+    <button id="shareBtn" class="btn primary">Copy link</button>
+  </header>
+
+  <main class="layout">
+    <section class="page">
+      <div class="editor-wrap">
+        <div id="mirror" class="mirror" aria-hidden="true"></div>
+        <textarea id="editor" class="editor" spellcheck="false" placeholder="Start typing. Open this link in another window to edit together." disabled></textarea>
+      </div>
+      <footer class="stats">
+        <span id="stats"></span>
+        <label class="you">You are <input id="nameInput" maxlength="40" aria-label="Your name"></label>
+      </footer>
+    </section>
+
+    <aside id="history" class="history" hidden>
+      <div class="history-head">
+        <h2>History</h2>
+        <button id="closeHistory" class="btn ghost" aria-label="Close history">Close</button>
+      </div>
+      <div class="slider-row">
+        <input id="versionSlider" type="range" min="0" max="0" value="0" aria-label="Version">
+        <span id="versionLabel" class="muted"></span>
+      </div>
+      <div id="sessions" class="sessions"></div>
+      <div class="preview-head">
+        <span class="muted">Preview</span>
+        <button id="restoreBtn" class="btn">Restore this version</button>
+      </div>
+      <div id="preview" class="preview"></div>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="/client/app.js"></script>
+</body>
+</html>
