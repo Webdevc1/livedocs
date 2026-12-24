@@ -84,7 +84,8 @@ function colorOf(client) {
   const p = sync.peers.get(client)
   return p?.color || COLORS[client % COLORS.length]
 }
-const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))
+// quotes too: names go inside title="..." attributes, where a " would end the attribute
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const tint = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0')
 
 function render() {
